@@ -72,3 +72,17 @@ Además de `main.py`, el repositorio incluye el compilador como paquete Python (
 python -m soundspec examples/estrellita.soundspec
 pytest -v
 ```
+
+## Generación de código (LLVM)
+
+El notebook `TP_TEORÍA_DE_COMPILADORES.ipynb` incluye el backend del compilador: un visitor recorre el AST de SoundSpec y genera **LLVM IR** con `llvmlite`. El IR se verifica, se compila con JIT y, al ejecutarse, invoca un runtime de audio que sintetiza las notas (ondas `SINE`, `SQUARE`, `TRIANGLE`, `SAWTOOTH`) y aplica los efectos de eco en serie, exportando cada `mix` como archivo WAV.
+
+## Audios generados
+
+Los resultados de los ejemplos del notebook están en la carpeta `audios/` (WAV mono, 44.1 kHz):
+
+| Ejemplo | Sin efecto | Con efecto |
+|---|---|---|
+| Estrellita (`SINE`, eco suave) | `Estrellita_Original.wav` | `Estrellita_Con_Eco.wav` |
+| Himno de la Alegría (`TRIANGLE`, `EcoCatedral`) | `Alegria_Seca.wav` | `Alegria_Con_Eco.wav` |
+| Martinillo (`SAWTOOTH`, `EcoCanon -> EcoBrillo`) | `Martinillo_Original.wav` | `Martinillo_Efectos.wav` |

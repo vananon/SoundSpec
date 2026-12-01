@@ -8,3 +8,9 @@ __pycache__/
 antlr-*-complete.jar
 estrellita_arbol.txt
 .DS_Store
+
+# Archivos generados por ANTLR y LLVM (se regeneran)
+grammar/SoundSpec*.py
+soundspec/generated/*
+!soundspec/generated/.gitkeep
+*.ll
